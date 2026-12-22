@@ -11,11 +11,10 @@ const SERVICIOS = {
   ginecologia: [
     "Revisión ginecológica rutinaria",
     "Citología y toma de muestras",
-    "Ecografía ginecológica y mamaria",
+    "Ecografía ginecológica",
     "Exploración mamaria",
     "Control anticonceptivo",
     "Asesoramiento en fertilidad",
-    "Embarazo de bajo riesgo",
     "Menopausia y trastornos hormonales",
     "Sequedad vaginal",
     "Laxitud vaginal posparto",
@@ -24,8 +23,6 @@ const SERVICIOS = {
     "Molestias en las relaciones sexuales",
     "Síndrome del ovario poliquístico",
     "Diagnóstico y tratamiento de infecciones",
-    "Patologías del cuello uterino, vagina y vulva",
-    "Otros trastornos genitales",
     "Segunda opinión ginecológica"
   ],
   estetica: [
