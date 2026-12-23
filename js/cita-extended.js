@@ -65,7 +65,7 @@ const STRIPE_PAYMENT_LINKS = {
 //    La PRIMERA reserva envía a este correo un email de activación:
 //    hay que pulsar "Activate Form" una sola vez.
 // -----------------------------------------------------------
-const EMAIL_RESERVAS = "ginest.gst@gmail.com";
+const EMAIL_RESERVAS = "ginestsquarespace@gmail.com";
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL_RESERVAS;
 
 document.addEventListener("DOMContentLoaded", async () => {
