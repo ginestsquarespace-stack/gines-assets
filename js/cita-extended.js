@@ -225,11 +225,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     // --- Enviar la reserva al email de la clínica ---
     const boton = form.querySelector('button[type="submit"]');
     boton.disabled = true;
+    const textoBoton = boton.textContent;
+    boton.textContent = "Enviando…";
+
+    // Si el servicio de correo no responde en 15 s, se avisa en vez de quedarse esperando
+    const control = new AbortController();
+    const espera = setTimeout(() => control.abort(), 15000);
 
     let emailEnviado = false;
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
+        signal: control.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           _subject: `Nueva reserva web · ${TITULOS[tipo].badge} · ${nombre}`,
@@ -251,6 +258,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch (err) {
       console.warn("No se pudo enviar la reserva por email:", err);
     }
+    clearTimeout(espera);
+    boton.textContent = textoBoton;
 
     try { sessionStorage.setItem("ginest_reserva", JSON.stringify(datos)); } catch (_) { /* modo privado: no pasa nada */ }
 
