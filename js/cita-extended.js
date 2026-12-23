@@ -56,7 +56,7 @@ const TITULOS = {
 // -----------------------------------------------------------
 const STRIPE_PAYMENT_LINKS = {
   ginecologia: "https://buy.stripe.com/test_9B67sK5hQ0GI1FWgV297G00",
-  estetica:    "https://buy.stripe.com/test_9B67sK5hQ0GI1FWgV297G00"
+  estetica:    "https://buy.stripe.com/00w00jebLae69F98Hx5Rm00"
 };
 
 // -----------------------------------------------------------
