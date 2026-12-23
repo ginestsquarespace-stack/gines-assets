@@ -68,6 +68,14 @@ const STRIPE_PAYMENT_LINKS = {
 const EMAIL_RESERVAS = "ginest.gst@gmail.com";
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL_RESERVAS;
 
+// Diagnóstico: si algo falla en esta página, se muestra encima del botón
+function mostrarFalloReserva(texto) {
+  const caja = document.getElementById("reserva-error");
+  if (caja) caja.textContent = "Error técnico: " + texto;
+}
+window.addEventListener("error", (e) => mostrarFalloReserva(e.message || "desconocido"));
+window.addEventListener("unhandledrejection", (e) => mostrarFalloReserva(String(e.reason)));
+
 document.addEventListener("DOMContentLoaded", async () => {
 
   // --- Cargar navbar y footer (mismo patrón que ginecologia.js) ---
