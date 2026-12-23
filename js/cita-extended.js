@@ -220,6 +220,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Referencia única: aparece en el email de la reserva y en el pago de Stripe,
     // así la clínica sabe qué pago corresponde a cada reserva.
     const referencia = (tipo === "ginecologia" ? "GIN" : "EST") + "-" + Date.now().toString(36).toUpperCase();
+    // Para Stripe (solo letras, números, - y _): referencia + teléfono + nº de motivo
+    // Ejemplo: EST-MY0PLU5P_T600000000_M09  ->  M09 = 9º motivo de la lista
+    const numMotivo = String(SERVICIOS[tipo].indexOf(motivo) + 1).padStart(2, "0");
+    const referenciaStripe = referencia + "_T" + telefono.replace(/\D/g, "") + "_M" + numMotivo;
     const datos = { categoria: tipo, motivo, nombre, telefono, email, comentarios, referencia };
 
     // --- Enviar la reserva al email de la clínica ---
@@ -228,9 +232,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     const textoBoton = boton.textContent;
     boton.textContent = "Enviando…";
 
-    // Si el servicio de correo no responde en 15 s, se avisa en vez de quedarse esperando
+    // Si el servicio de correo no responde en 8 s, se avisa en vez de quedarse esperando
     const control = new AbortController();
-    const espera = setTimeout(() => control.abort(), 15000);
+    const espera = setTimeout(() => control.abort(), 8000);
 
     let emailEnviado = false;
     try {
@@ -263,7 +267,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try { sessionStorage.setItem("ginest_reserva", JSON.stringify(datos)); } catch (_) { /* modo privado: no pasa nada */ }
 
-    if (!emailEnviado) {
+    // Sin pago online, el correo es la única vía: si falla, se avisa.
+    // Con pago, se sigue a Stripe igualmente: el teléfono y el motivo
+    // viajan en la referencia del pago (client_reference_id).
+    if (!emailEnviado && SIN_PAGO) {
       boton.disabled = false;
       errorBox.innerHTML =
         'No hemos podido enviar tu solicitud. Inténtalo de nuevo o llámanos al <a href="tel:+34629507929">629 50 79 29</a>.';
@@ -285,7 +292,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       url: STRIPE_PAYMENT_LINK +
         (STRIPE_PAYMENT_LINK.includes("?") ? "&" : "?") +
         "prefilled_email=" + encodeURIComponent(email) +
-        "&client_reference_id=" + encodeURIComponent(referencia),
+        "&client_reference_id=" + encodeURIComponent(referenciaStripe),
       motivo,
       referencia
     });
