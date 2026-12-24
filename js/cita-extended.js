@@ -22,8 +22,7 @@ const SERVICIOS = {
     "Atrofia vulvovaginal en la menopausia",
     "Molestias en las relaciones sexuales",
     "Síndrome del ovario poliquístico",
-    "Diagnóstico y tratamiento de infecciones",
-    "Segunda opinión ginecológica"
+    "Diagnóstico y tratamiento de infecciones"
   ],
   estetica: [
     "Ácido hialurónico",
