@@ -55,7 +55,7 @@ const TITULOS = {
 //    solicitud de cita sin pago.
 // -----------------------------------------------------------
 const STRIPE_PAYMENT_LINKS = {
-  ginecologia: "https://buy.stripe.com/test_9B67sK5hQ0GI1FWgV297G00",
+  ginecologia: "https://buy.stripe.com/28E7sL8Hsekt2Iwgkxcs80i",
   estetica:    "https://buy.stripe.com/00w00jebLae69F98Hx5Rm00"
 };
 
