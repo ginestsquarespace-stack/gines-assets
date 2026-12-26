@@ -72,8 +72,20 @@ function mostrarFalloReserva(texto) {
   const caja = document.getElementById("reserva-error");
   if (caja) caja.textContent = "Error técnico: " + texto;
 }
-window.addEventListener("error", (e) => mostrarFalloReserva(e.message || "desconocido"));
-window.addEventListener("unhandledrejection", (e) => mostrarFalloReserva(String(e.reason)));
+// Solo errores de este script; se ignoran los de Squarespace (banner de cookies, etc.)
+function esErrorPropio(texto) {
+  const t = String(texto || "");
+  return t.includes("cita-extended") && !t.includes("squarespace.com");
+}
+window.addEventListener("error", (e) => {
+  const origen = (e.filename || "") + " " + ((e.error && e.error.stack) || "");
+  if (esErrorPropio(origen)) mostrarFalloReserva(e.message || "desconocido");
+});
+window.addEventListener("unhandledrejection", (e) => {
+  const r = e.reason;
+  const origen = (r && r.stack) || "";
+  if (esErrorPropio(origen)) mostrarFalloReserva(String(r));
+});
 
 document.addEventListener("DOMContentLoaded", async () => {
 
