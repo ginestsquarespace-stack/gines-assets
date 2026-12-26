@@ -31,6 +31,7 @@ const SERVICIOS = {
     "Polinucleótidos y exosomas",
     "Inductores de colágeno",
     "Pack Deslumbra",
+    "Pack Efecto Buena Cara",
     "Packs de cara y cuello, Full Face y corporales",
     "Láser CO2",
     "Radiofrecuencia facial y corporal",
