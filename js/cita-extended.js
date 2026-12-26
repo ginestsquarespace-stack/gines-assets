@@ -67,26 +67,6 @@ const STRIPE_PAYMENT_LINKS = {
 const EMAIL_RESERVAS = "ginest.gst@gmail.com";
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL_RESERVAS;
 
-// Diagnóstico: si algo falla en esta página, se muestra encima del botón
-function mostrarFalloReserva(texto) {
-  const caja = document.getElementById("reserva-error");
-  if (caja) caja.textContent = "Error técnico: " + texto;
-}
-// Solo errores de este script; se ignoran los de Squarespace (banner de cookies, etc.)
-function esErrorPropio(texto) {
-  const t = String(texto || "");
-  return t.includes("cita-extended") && !t.includes("squarespace.com");
-}
-window.addEventListener("error", (e) => {
-  const origen = (e.filename || "") + " " + ((e.error && e.error.stack) || "");
-  if (esErrorPropio(origen)) mostrarFalloReserva(e.message || "desconocido");
-});
-window.addEventListener("unhandledrejection", (e) => {
-  const r = e.reason;
-  const origen = (r && r.stack) || "";
-  if (esErrorPropio(origen)) mostrarFalloReserva(String(r));
-});
-
 document.addEventListener("DOMContentLoaded", async () => {
 
   // --- Cargar navbar y footer (mismo patrón que ginecologia.js) ---
