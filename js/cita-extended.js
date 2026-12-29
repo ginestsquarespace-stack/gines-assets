@@ -32,6 +32,7 @@ const SERVICIOS = {
     "Inductores de colágeno",
     "Pack Deslumbra",
     "Pack Efecto Buena Cara",
+    "Tratamiento zona periocular",
     "Packs de cara y cuello, Full Face y corporales",
     "Láser CO2",
     "Radiofrecuencia facial y corporal",
@@ -130,6 +131,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     opt.textContent = servicio;
     motivoSelect.appendChild(opt);
   });
+
+  // ?motivo= preselecciona un tratamiento (p. ej. desde las tarjetas de packs)
+  const motivoURL = params.get("motivo");
+  if (motivoURL && SERVICIOS[tipo].includes(motivoURL)) motivoSelect.value = motivoURL;
 
   // --- Envío del formulario ---
   const form = document.getElementById("reserva-form");
